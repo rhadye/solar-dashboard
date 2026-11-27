@@ -1,0 +1,13 @@
+[Unit]
+Description=Dashboard ANSI de producao solar (Intelbras Solar) no framebuffer
+Wants=network-online.target
+After=network-online.target systemd-timesyncd.service
+
+[Service]
+Type=simple
+ExecStart=/bin/sh /home/root/solar.sh run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
